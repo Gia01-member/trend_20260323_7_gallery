@@ -1,0 +1,198 @@
+@import url(https://fonts.bunny.net/css?family=jura:300,500);
+@layer base, demo;
+
+@layer demo {
+	:root{
+    --nav-bg-color: rgb(0 0 0 );
+    --nav-border-color: rgb(144 161 185 / .25);
+		--nav-spy-clr: rgb(240, 177, 0);
+		--nav-text-color: light-dark(black, white);
+    --nav-spy-border-radius: 0px;
+    --nav-items-gap: 3px;
+    
+	}
+	html{
+    scroll-behavior: smooth;
+  }
+  body{
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    @media (width > 600px){
+      grid-template-columns: 200px 1fr;
+    }
+  }
+	
+	nav{
+    anchor-name: --current-section;
+		height: 100svh;
+    position: sticky;
+    top: 0;
+    left: 0;
+		padding: 1rem;
+		background-color: var(--nav-bg-color);
+		border-right: 1px solid var(--nav-border-color);
+		scroll-target-group: auto;
+    @supports  (position-anchor: --test){
+      &::before{
+        content: '';
+        position: absolute;
+        background-color: var(--nav-spy-clr);
+        border-radius: var(--nav-spy-border-radius);
+        position-anchor: --current-section;
+        top: anchor(top);
+        left: anchor(left);
+        right: anchor(right);
+        bottom: anchor(bottom);
+        transition: all 300ms ease-in-out;
+        z-index: -1;
+      }
+    }
+	
+	ul{
+			margin: 0;
+			padding: 0;
+			list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(50px, 1fr));
+      
+      li{
+        margin:0;
+        padding: 0;
+      }
+			a{
+				color: var(--nav-text-color);
+				text-decoration: none;
+				display: block;
+  			padding: var(--nav-items-gap);
+        transition: all 300ms ease-in-out;
+
+				/* current target nav item */
+				&:target-current{
+					anchor-name: --current-section;
+           @supports not (position-anchor: --test){
+             background: var(--nav-spy-clr);
+           }
+				}
+				/* items BEFORE current target*/
+        &:target-before:not(:hover){
+          /*filter:sepia(1);*/
+					/*opacity: .35;*/
+					scale: .7;
+        }
+				/* items AFTER current target */
+        &:target-after:not(:hover){
+          filter:grayscale(1) ;
+					opacity: .2;
+        }
+        img{
+          width: 100%;
+          aspect-ratio: 1;
+          border-radius: inherit;
+          display: block;
+          object-fit:cover;
+					/*border:1px solid black;*/
+        }
+			}
+		}
+	}
+	
+	
+	main{
+    padding: 2rem;
+		& section {
+      height: 100svh;
+      position: relative;
+			margin-block-end: 2rem;
+      img{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: auto;
+        object-fit: cover;
+        z-index: -1;
+      }
+
+     header{
+        position: sticky;
+        inset: 0;
+       transition: filter 500ms;
+       padding: 1rem;
+       opacity: 0;
+       background: rgb(0 0 0 / .5);
+       animation: --in-view 1ms linear ;
+        animation-timeline: view();
+				color: white;
+      }
+      h2{
+        font-size: clamp(1.2rem , 3.5vw + .045rem, 3rem);
+        margin: 0;
+      }
+      p{
+        clamp(.8rem , 1.5vw + .045rem, 1rem);
+      }
+		}
+	}
+
+  @keyframes --in-view{
+    to{
+      opacity: 1;
+    }
+  }
+
+}
+
+
+/* general styling not relevant for this demo */
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
+	:root {
+		color-scheme: light dark;
+		--bg-dark: rgb(9, 9, 11);
+		--bg-light: rgb(248, 244, 238);
+		--txt-light: rgb(10, 10, 10);
+		--txt-dark: rgb(245, 245, 245););
+		--line-light: rgba(0 0 0 / .25);
+		--line-dark: rgba(255 255 255 / .25);
+    
+    --clr-bg: light-dark(var(--bg-light), var(--bg-dark));
+    --clr-txt: light-dark(var(--txt-light), var(--txt-dark));
+    --clr-lines: light-dark(var(--line-light), var(--line-dark));
+	}
+ 
+	body {
+		background-color: var(--clr-bg);
+		color: var(--clr-txt);
+		min-height: 100svh;
+		margin: 0;
+		padding: 0;
+		font-family: "Jura", sans-serif;
+		font-size: 1rem;
+		line-height: 1.5;
+		
+		
+    @supports not selector(:target-current) {
+      &::before {
+				content:"Sorry, your browser doesn't support :target-current";
+				position: fixed;
+				bottom: 1rem;
+				left: 50%;
+				translate: -50% 0;
+				font-size: 0.8rem;
+				padding: .5rem;
+        background-color: red;
+				z-index: 10;
+				
+			}
+    }
+	}
+	h1 {
+		margin: 0;
+		font-size: 1.2rem;
+	}
+
+	
+}
+
